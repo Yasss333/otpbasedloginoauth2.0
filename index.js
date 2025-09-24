@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import cors from "cors";   
 import db from "./utils/db.js"
 import router from "./Routes/user.routues.js";
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 
@@ -11,6 +12,7 @@ const app=express();
 // ✅ Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 app.use(
     cors({
@@ -36,6 +38,8 @@ app.get("/chai", (req, res)=>{
 }) ;
 
 db();
+
+
 // User routes 
 app.use("/api/v1/users", router)
 
